@@ -885,7 +885,7 @@
         document.getElementById('resFleteTotal').innerText = '$' + totFlete.toFixed(2);
     }
 
-    // --- SECCIÓN 4: CONTABILIDAD GLOBAL (CAMPO UNIFICADO DE OBSERVACIONES) ---
+    // --- SECCIÓN 4: CONTABILIDAD GLOBAL ---
     function actualizarObservacion(idFactura, texto) {
         const f = historialFacturas.find(fact => fact.id === idFactura);
         if(f) {
