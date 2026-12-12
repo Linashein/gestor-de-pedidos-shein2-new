@@ -8,22 +8,37 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
         :root {
-            --lilac-main: #c084fc;
-            --lilac-deep: #9333ea;
-            --lilac-soft: rgba(192, 132, 252, 0.16);
-            --pastel-purple: #e9d5ff;
-            --bg-black: #000000;
-            --surface-dark: #0d0d10;
-            --surface-elevated: #16161c;
-            --border-lilac: rgba(192, 132, 252, 0.28);
-            --text-main: #f5f3ff;
-            --text-muted-custom: #a1a1aa;
+            --lilac-main: #9333ea;
+            --lilac-deep: #7e22ce;
+            --lilac-pastel: #d8b4fe;
+            --lilac-soft: #f3e8ff;
+            --lilac-mist: #faf5ff;
+            --bg-light: #fcfaff;
+            --surface-white: #ffffff;
+            --surface-soft: #f8f5ff;
+            --border-pastel: #e9d5ff;
+            --text-dark: #2e1065;
+            --text-body: #3f3f46;
+            --text-muted-custom: #71717a;
+            --shadow-title: 0 2px 7px rgba(192, 132, 252, 0.48);
+            --shadow-subtitle: 0 1px 4px rgba(216, 180, 254, 0.65);
+            --shadow-card: 0 8px 24px -6px rgba(147, 51, 234, 0.14);
         }
 
         body {
-            background-color: var(--bg-black);
-            color: var(--text-main);
+            background-color: var(--bg-light);
+            color: var(--text-body);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .titulo-sombra {
+            color: var(--text-dark) !important;
+            text-shadow: var(--shadow-title);
+        }
+
+        .subtitulo-sombra {
+            color: var(--lilac-main) !important;
+            text-shadow: var(--shadow-subtitle);
         }
 
         .text-muted, small.text-muted {
@@ -31,19 +46,19 @@
         }
 
         .border-bottom, .border, .border-top {
-            border-color: var(--border-lilac) !important;
+            border-color: var(--border-pastel) !important;
         }
 
         .card-custom {
-            background-color: var(--surface-dark) !important;
-            color: var(--text-main);
-            border-radius: 15px;
-            border: 1px solid var(--border-lilac) !important;
-            box-shadow: 0 6px 22px rgba(147, 51, 234, 0.12);
+            background-color: var(--surface-white) !important;
+            color: var(--text-body);
+            border-radius: 16px;
+            border: 1px solid var(--border-pastel) !important;
+            box-shadow: var(--shadow-card);
         }
 
         .nav-pills {
-            background-color: var(--surface-dark) !important;
+            background-color: var(--surface-white) !important;
         }
 
         .nav-pills .nav-link {
@@ -51,95 +66,97 @@
             font-weight: 600;
             border-radius: 10px;
             transition: all 0.2s ease;
+            text-shadow: 0 1px 3px rgba(216, 180, 254, 0.5);
         }
 
         .nav-pills .nav-link:hover {
             background-color: var(--lilac-soft);
-            color: var(--pastel-purple);
+            color: var(--text-dark);
         }
 
         .nav-pills .nav-link.active {
-            background-color: var(--lilac-deep) !important;
+            background-color: var(--lilac-main) !important;
             color: #ffffff !important;
+            text-shadow: none;
+            box-shadow: 0 4px 12px rgba(147, 51, 234, 0.25);
         }
 
         .form-control, .form-select {
-            background-color: var(--surface-elevated);
-            color: var(--text-main);
-            border: 1px solid var(--border-lilac);
+            background-color: var(--surface-white);
+            color: var(--text-body);
+            border: 1px solid var(--border-pastel);
+            border-radius: 10px;
         }
 
         .form-control::placeholder {
-            color: #71717a;
+            color: #a1a1aa;
         }
 
         .form-control:focus, .form-select:focus {
-            background-color: var(--surface-elevated);
-            color: var(--text-main);
-            border-color: var(--lilac-main);
-            box-shadow: 0 0 0 0.2rem rgba(192, 132, 252, 0.25);
+            background-color: var(--surface-white);
+            color: var(--text-dark);
+            border-color: var(--lilac-pastel);
+            box-shadow: 0 0 0 0.22rem rgba(216, 180, 254, 0.45);
         }
 
         .form-control[readonly] {
-            background-color: #111116;
-            color: var(--pastel-purple);
+            background-color: var(--lilac-mist);
+            color: var(--lilac-main);
         }
 
         .bg-light {
-            background-color: var(--surface-elevated) !important;
-            color: var(--text-main) !important;
+            background-color: var(--surface-soft) !important;
+            color: var(--text-body) !important;
         }
 
         .table {
             --bs-table-bg: transparent;
-            --bs-table-color: var(--text-main);
-            --bs-table-hover-bg: rgba(192, 132, 252, 0.08);
-            --bs-table-hover-color: #ffffff;
-            --bs-table-border-color: rgba(192, 132, 252, 0.18);
+            --bs-table-color: var(--text-body);
+            --bs-table-hover-bg: var(--lilac-mist);
+            --bs-table-hover-color: var(--text-dark);
+            --bs-table-border-color: var(--border-pastel);
         }
 
-        .table-light, .table thead th {
-            background-color: var(--surface-elevated) !important;
-            color: var(--lilac-main) !important;
-            border-color: rgba(192, 132, 252, 0.22) !important;
-        }
-
-        .table-dark {
-            --bs-table-bg: var(--surface-elevated);
-            --bs-table-color: var(--lilac-main);
-            --bs-table-border-color: rgba(192, 132, 252, 0.22);
+        .table-light, .table thead th, .table-dark {
+            background-color: var(--lilac-soft) !important;
+            color: var(--text-dark) !important;
+            border-color: var(--border-pastel) !important;
+            text-shadow: 0 1px 2px rgba(216, 180, 254, 0.45);
         }
 
         .badge.bg-secondary {
-            background-color: rgba(192, 132, 252, 0.2) !important;
-            color: var(--pastel-purple) !important;
-            border: 1px solid rgba(192, 132, 252, 0.35);
+            background-color: var(--lilac-soft) !important;
+            color: var(--lilac-main) !important;
+            border: 1px solid var(--lilac-pastel);
         }
 
         .badge.bg-dark {
-            background-color: var(--lilac-deep) !important;
-            color: #ffffff !important;
+            background-color: var(--lilac-soft) !important;
+            color: var(--text-dark) !important;
+            border: 1px solid var(--lilac-pastel);
         }
 
         .btn-lilac {
-            background-color: var(--lilac-deep);
+            background-color: var(--lilac-main);
             color: #ffffff;
-            border: 1px solid var(--lilac-main);
+            border: 1px solid var(--lilac-deep);
+            box-shadow: 0 4px 12px rgba(192, 132, 252, 0.35);
         }
 
         .btn-lilac:hover {
-            background-color: #7e22ce;
+            background-color: var(--lilac-deep);
             color: #ffffff;
         }
 
         .btn-outline-lilac {
             color: var(--lilac-main);
-            border-color: var(--lilac-main);
+            border-color: var(--lilac-pastel);
+            background-color: var(--surface-white);
         }
 
         .btn-outline-lilac:hover {
-            background-color: var(--lilac-deep);
-            color: #ffffff;
+            background-color: var(--lilac-soft);
+            color: var(--text-dark);
             border-color: var(--lilac-main);
         }
 
@@ -155,39 +172,53 @@
         }
 
         .invoice-box {
-            background: var(--surface-dark) !important;
-            color: var(--text-main);
+            background: var(--surface-white) !important;
+            color: var(--text-body);
             padding: 25px;
-            border-radius: 15px;
-            border: 1px solid var(--border-lilac) !important;
+            border-radius: 16px;
+            border: 1px solid var(--border-pastel) !important;
+            box-shadow: var(--shadow-card);
         }
 
         .header-membrete {
-            border-bottom: 2px solid var(--lilac-main);
+            border-bottom: 2px solid var(--lilac-pastel);
             padding-bottom: 15px;
             margin-bottom: 20px;
         }
 
         .pastel-total {
-            color: var(--pastel-purple) !important;
+            color: var(--lilac-main) !important;
+            text-shadow: var(--shadow-subtitle);
         }
 
         .pastel-thanks {
             font-size: 0.82rem;
-            color: var(--pastel-purple) !important;
+            color: var(--lilac-main) !important;
             font-weight: 500;
         }
 
         .star-rating {
             font-size: 0.95rem;
-            color: var(--pastel-purple) !important;
+            color: #a855f7 !important;
             letter-spacing: 2px;
+            text-shadow: 0 1px 3px rgba(216, 180, 254, 0.6);
         }
 
         @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #2e1065 !important;
+            }
             body * { visibility: hidden; }
             #printableArea, #printableArea * { visibility: visible; }
-            #printableArea { position: absolute; left: 0; top: 0; width: 100%; }
+            #printableArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: 1px solid #e9d5ff !important;
+            }
             .no-print { display: none !important; }
         }
     </style>
@@ -196,8 +227,8 @@
 
 <div class="container py-4">
     <header class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom no-print">
-        <h2 class="fw-bold mb-0" style="color: var(--lilac-main);">
-            <i class="fa-solid fa-bag-shopping me-2"></i>LinaShein Gestor V2
+        <h2 class="fw-bold mb-0 titulo-sombra">
+            <i class="fa-solid fa-bag-shopping me-2 subtitulo-sombra"></i>LinaShein Gestor V2
         </h2>
         <span class="badge bg-dark px-3 py-2">Personal Shopper Suite</span>
     </header>
@@ -232,7 +263,7 @@
             <div class="row g-4">
                 <div class="col-md-4">
                     <div class="card card-custom p-4">
-                        <h5 class="fw-bold mb-3" style="color: var(--lilac-main);"><i class="fa-solid fa-plus me-2"></i>Agregar al Inventario</h5>
+                        <h5 class="fw-bold mb-3 subtitulo-sombra"><i class="fa-solid fa-plus me-2"></i>Agregar al Inventario</h5>
                         <form id="formStock">
                             <div class="mb-2"><label class="form-label small">Artículo</label><input type="text" id="stArticulo" class="form-control" required placeholder="Ej: Top Crop Estampado"></div>
                             <div class="mb-2"><label class="form-label small">Cantidad</label><input type="number" id="stCantidad" class="form-control" value="1" min="0" required></div>
@@ -245,7 +276,7 @@
                 </div>
                 <div class="col-md-8">
                     <div class="card card-custom p-4">
-                        <h5 class="fw-bold mb-3" style="color: var(--lilac-main);"><i class="fa-solid fa-list me-2"></i>Inventario Local</h5>
+                        <h5 class="fw-bold mb-3 subtitulo-sombra"><i class="fa-solid fa-list me-2"></i>Inventario Local</h5>
                         <div class="table-responsive">
                             <table class="table table-hover align-middle">
                                 <thead>
@@ -271,7 +302,7 @@
                 </div>
                 <div class="collapse col-12" id="collapseHistorial">
                     <div class="card card-custom p-4">
-                        <h5 class="fw-bold mb-3" style="color: var(--lilac-main);"><i class="fa-solid fa-receipt me-2"></i>Historial de Facturas & Seguimiento Logístico</h5>
+                        <h5 class="fw-bold mb-3 subtitulo-sombra"><i class="fa-solid fa-receipt me-2"></i>Historial de Facturas & Seguimiento Logístico</h5>
                         <div class="table-responsive">
                             <table class="table table-hover align-middle">
                                 <thead>
@@ -296,7 +327,7 @@
             <div class="row g-4">
                 <div class="col-md-5 no-print">
                     <div class="card card-custom p-4">
-                        <h5 class="fw-bold mb-3" style="color: var(--lilac-main);"><i class="fa-solid fa-cart-plus me-2"></i>Generar Pedido</h5>
+                        <h5 class="fw-bold mb-3 subtitulo-sombra"><i class="fa-solid fa-cart-plus me-2"></i>Generar Pedido</h5>
                         <div class="mb-2">
                             <label class="form-label small">Tracking ID (Personalizado)</label>
                             <input type="text" id="facTracking" class="form-control fw-bold" readonly>
@@ -307,7 +338,7 @@
                         </div>
                         <hr>
                         <div class="p-3 bg-light rounded mb-3 border">
-                            <label class="form-label fw-bold small" style="color: var(--lilac-main);"><i class="fa-solid fa-magnifying-glass me-1"></i>Detalles del Artículo</label>
+                            <label class="form-label fw-bold small subtitulo-sombra"><i class="fa-solid fa-magnifying-glass me-1"></i>Detalles del Artículo</label>
                             <div class="row g-2 mb-2">
                                 <div class="col-12">
                                     <label class="small text-muted">Link o ID SHEIN</label>
@@ -331,7 +362,7 @@
                                 </div>
                             </div>
                             <div class="mt-2 text-end">
-                                <button class="btn btn-sm btn-outline-lilac" onclick="agregarArticuloFactura()">+ Agregar a Factura</button>
+                                <button type="button" class="btn btn-sm btn-outline-lilac" onclick="agregarArticuloFactura()">+ Agregar a Factura</button>
                             </div>
                         </div>
                         <div class="mb-2">
@@ -346,7 +377,7 @@
                         <!-- MEMBRETE OFICIAL LINASHEIN -->
                         <div class="header-membrete d-flex justify-content-between align-items-center">
                             <div>
-                                <h2 class="fw-bold mb-0" style="color: var(--lilac-main); letter-spacing: 1px;">LinaShein</h2>
+                                <h2 class="fw-bold mb-0 titulo-sombra" style="letter-spacing: 1px;">LinaShein</h2>
                                 <small class="text-muted fw-bold">Personal Shopper & Tienda Online</small>
                             </div>
                             <div class="text-end">
@@ -409,7 +440,7 @@
                         </div>
 
                         <div class="mt-4 no-print d-grid gap-2">
-                            <button class="btn btn-lilac fw-bold" onclick="guardarYGenerarPDF()"><i class="fa-solid fa-file-pdf me-2"></i>Guardar y Generar PDF (Imprimir / Enviar)</button>
+                            <button type="button" class="btn btn-lilac fw-bold" onclick="guardarYGenerarPDF()"><i class="fa-solid fa-file-pdf me-2"></i>Guardar y Generar PDF (Imprimir / Enviar)</button>
                         </div>
                     </div>
                 </div>
@@ -419,7 +450,7 @@
         <!-- SECCIÓN 3: CONTROL PRIVADO FLETES -->
         <div class="tab-pane fade" id="private" role="tabpanel">
             <div class="card card-custom p-4">
-                <h5 class="fw-bold mb-3" style="color: var(--lilac-main);"><i class="fa-solid fa-lock me-2"></i>Control Privado: Costos y Fletes del Pedido Actual</h5>
+                <h5 class="fw-bold mb-3 subtitulo-sombra"><i class="fa-solid fa-lock me-2"></i>Control Privado: Costos y Fletes del Pedido Actual</h5>
                 <p class="text-muted small">Cálculo exacto del peso estimado por tipo de prenda (Tarifa: $7 por libra) de la factura activa.</p>
 
                 <div class="table-responsive mb-4">
@@ -441,12 +472,12 @@
                 <div id="resPrivado" class="p-3 bg-light rounded border">
                     <div class="row text-center">
                         <div class="col-md-6">
-                            <h6>Costo Total Mercancía (Naranja)</h6>
+                            <h6 class="subtitulo-sombra">Costo Total Mercancía (Naranja)</h6>
                             <h3 class="fw-bold pastel-total" id="resCostoNaranja">$0.00</h3>
                         </div>
                         <div class="col-md-6">
-                            <h6>Flete Total Estimado ($7/lb)</h6>
-                            <h3 class="fw-bold" style="color: var(--lilac-main);" id="resFleteTotal">$0.00</h3>
+                            <h6 class="subtitulo-sombra">Flete Total Estimado ($7/lb)</h6>
+                            <h3 class="fw-bold pastel-total" id="resFleteTotal">$0.00</h3>
                         </div>
                     </div>
                 </div>
@@ -457,8 +488,8 @@
         <div class="tab-pane fade" id="accounting" role="tabpanel">
             <div class="card card-custom p-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="fw-bold mb-0" style="color: var(--lilac-main);"><i class="fa-solid fa-wallet me-2"></i>Balance y Contabilidad Acumulada</h5>
-                    <button class="btn btn-sm btn-outline-lilac" onclick="reiniciarContabilidad()"><i class="fa-solid fa-rotate-right me-1"></i> Reiniciar Cuentas</button>
+                    <h5 class="fw-bold mb-0 subtitulo-sombra"><i class="fa-solid fa-wallet me-2"></i>Balance y Contabilidad Acumulada</h5>
+                    <button type="button" class="btn btn-sm btn-outline-lilac" onclick="reiniciarContabilidad()"><i class="fa-solid fa-rotate-right me-1"></i> Reiniciar Cuentas</button>
                 </div>
                 <p class="text-muted small mb-4">Resumen acumulado de todas tus facturas emitidas. En Observaciones puedes anotar detalles del flete real pagado, pagos en Bs o abonos.</p>
 
@@ -472,11 +503,11 @@
                     <div class="col-md-3">
                         <div class="p-3 bg-light rounded border">
                             <span class="text-muted small fw-bold">Precio Naranja (Costo)</span>
-                            <h3 class="fw-bold mb-0" style="color: var(--lilac-main);" id="accCostoShein">$0.00</h3>
+                            <h3 class="fw-bold mb-0 pastel-total" id="accCostoShein">$0.00</h3>
                         </div>
                     </div>
                     <div class="col-md-3">
-                        <div class="p-3 rounded border" style="background-color: var(--lilac-deep); color: #ffffff;">
+                        <div class="p-3 rounded border" style="background-color: var(--lilac-main); color: #ffffff;">
                             <span class="small fw-bold">Ganancia Neta (Negro − Naranja)</span>
                             <h3 class="fw-bold mb-0" id="accGananciaNeta">$0.00</h3>
                         </div>
@@ -489,7 +520,7 @@
                     </div>
                 </div>
 
-                <h6 class="fw-bold mb-3" style="color: var(--lilac-main);"><i class="fa-solid fa-list-check me-2"></i>Desglose por Factura Guardada</h6>
+                <h6 class="fw-bold mb-3 subtitulo-sombra"><i class="fa-solid fa-list-check me-2"></i>Desglose por Factura Guardada</h6>
                 <div class="table-responsive">
                     <table class="table table-hover align-middle">
                         <thead>
@@ -525,6 +556,7 @@
         renderStock();
         generarTracking();
         establecerFechaHoy();
+        renderFactura();
         renderHistorial();
         renderControlPrivado();
         renderContabilidad();
@@ -619,12 +651,12 @@
         const clienteKey = document.getElementById('facCliente').value.trim().toLowerCase();
         let estrellasActuales = (contadorEstrellasClientes[clienteKey] || 0) + 1;
 
-        if(estrellasActuales > 5) estrellasActuales = 5;
+        if (estrellasActuales > 5) estrellasActuales = 5;
 
         const contenedor = document.getElementById('contenedorEstrellas');
         contenedor.innerHTML = '';
-        for(let i = 1; i <= 5; i++) {
-            if(i <= estrellasActuales) {
+        for (let i = 1; i <= 5; i++) {
+            if (i <= estrellasActuales) {
                 contenedor.innerHTML += '<i class="fa-solid fa-star"></i>';
             } else {
                 contenedor.innerHTML += '<i class="fa-regular fa-star"></i>';
@@ -632,7 +664,7 @@
         }
 
         const lblStatus = document.getElementById('lblStarStatus');
-        if(estrellasActuales === 5) {
+        if (estrellasActuales === 5) {
             lblStatus.innerHTML = '<strong class="pastel-total">¡5.ª estrella alcanzada! 15% de descuento otorgado.</strong>';
         } else {
             lblStatus.innerText = `(${estrellasActuales}/5 estrellas. Al completar la 5.ª estrella recibes 15% de descuento)`;
@@ -648,7 +680,7 @@
         const precioNegro = parseFloat(document.getElementById('facPrecioNegro').value) || 0;
         const precioNaranja = parseFloat(document.getElementById('facPrecioNaranja').value) || 0;
 
-        if(precioNegro <= 0) return alert('Ingresa un precio válido para el cliente');
+        if (precioNegro <= 0) return alert('Ingresa un precio válido para el cliente');
 
         facturaItems.push({
             uid: Date.now(),
@@ -689,7 +721,7 @@
                     <td>$${item.precioNegro.toFixed(2)}</td>
                     <td>$${(item.precioNegro * item.cantidad).toFixed(2)}</td>
                     <td class="text-center no-print">
-                        <button class="btn btn-sm btn-outline-lilac" onclick="eliminarItemFactura(${item.uid})" title="Eliminar ítem">
+                        <button type="button" class="btn btn-sm btn-outline-lilac" onclick="eliminarItemFactura(${item.uid})" title="Eliminar ítem">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </td>
@@ -704,7 +736,7 @@
         let estrellasFuturas = (contadorEstrellasClientes[clienteKey] || 0) + 1;
         let descuento15 = 0;
 
-        if(estrellasFuturas >= 5 && subtotal > 0) {
+        if (estrellasFuturas >= 5 && subtotal > 0) {
             descuento15 = subtotal * 0.15;
             document.getElementById('rowDescuento15').style.display = 'block';
             document.getElementById('lblDescuento15').innerText = '-$' + descuento15.toFixed(2);
@@ -723,8 +755,8 @@
 
     function guardarYGenerarPDF() {
         const cliente = document.getElementById('facCliente').value.trim();
-        if(!cliente) return alert('Ingresa el nombre del cliente');
-        if(facturaItems.length === 0) return alert('Agrega al menos un artículo a la factura');
+        if (!cliente) return alert('Ingresa el nombre del cliente');
+        if (facturaItems.length === 0) return alert('Agrega al menos un artículo a la factura');
 
         const { subtotal, descuento15, envio, total } = calcularTotalFactura();
 
@@ -732,7 +764,7 @@
         let estrellasAnteriores = contadorEstrellasClientes[clienteKey] || 0;
         let nuevasEstrellas = estrellasAnteriores + 1;
 
-        if(nuevasEstrellas >= 5) {
+        if (nuevasEstrellas >= 5) {
             contadorEstrellasClientes[clienteKey] = 0;
         } else {
             contadorEstrellasClientes[clienteKey] = nuevasEstrellas;
@@ -772,7 +804,7 @@
     // --- MANEJO DE HISTORIAL ---
     function cambiarEstatusFactura(id, nuevoEstatus) {
         const fact = historialFacturas.find(f => f.id === id);
-        if(fact) {
+        if (fact) {
             fact.estatus = nuevoEstatus;
             localStorage.setItem('st_historial_facturas', JSON.stringify(historialFacturas));
         }
@@ -780,7 +812,7 @@
 
     function renderHistorial() {
         const tbody = document.getElementById('tablaHistorialFacturas');
-        if(historialFacturas.length === 0) {
+        if (historialFacturas.length === 0) {
             tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No hay facturas en el historial.</td></tr>';
             return;
         }
@@ -802,10 +834,10 @@
                         </select>
                     </td>
                     <td>
-                        <button class="btn btn-sm btn-outline-lilac me-1" onclick="reimprimirFactura(${f.id})" title="Cargar y Reimprimir">
+                        <button type="button" class="btn btn-sm btn-outline-lilac me-1" onclick="reimprimirFactura(${f.id})" title="Cargar y Reimprimir">
                             <i class="fa-solid fa-print"></i>
                         </button>
-                        <button class="btn btn-sm btn-outline-lilac" onclick="eliminarFacturaHistorial(${f.id})" title="Eliminar">
+                        <button type="button" class="btn btn-sm btn-outline-lilac" onclick="eliminarFacturaHistorial(${f.id})" title="Eliminar">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </td>
@@ -815,7 +847,7 @@
 
     function reimprimirFactura(id) {
         const f = historialFacturas.find(fact => fact.id === id);
-        if(!f) return;
+        if (!f) return;
 
         document.getElementById('facCliente').value = f.cliente;
         document.getElementById('printCliente').innerText = f.cliente;
@@ -830,7 +862,7 @@
     }
 
     function eliminarFacturaHistorial(id) {
-        if(confirm('¿Deseas eliminar esta factura del historial?')) {
+        if (confirm('¿Deseas eliminar esta factura del historial?')) {
             historialFacturas = historialFacturas.filter(f => f.id !== id);
             localStorage.setItem('st_historial_facturas', JSON.stringify(historialFacturas));
             renderHistorial();
@@ -841,13 +873,13 @@
     // --- SECCIÓN 3: CONTROL PRIVADO ---
     function actualizarTipoPrendaPrivado(uid, pesoSeleccionado) {
         const item = facturaItems.find(i => i.uid === uid);
-        if(item) item.peso = parseFloat(pesoSeleccionado);
+        if (item) item.peso = parseFloat(pesoSeleccionado);
         renderControlPrivado();
     }
 
     function renderControlPrivado() {
         const tbody = document.getElementById('tablaControlPrivado');
-        if(facturaItems.length === 0) {
+        if (facturaItems.length === 0) {
             tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Aún no has agregado artículos a la factura actual.</td></tr>';
             document.getElementById('resCostoNaranja').innerText = '$0.00';
             document.getElementById('resFleteTotal').innerText = '$0.00';
@@ -888,7 +920,7 @@
     // --- SECCIÓN 4: CONTABILIDAD GLOBAL ---
     function actualizarObservacion(idFactura, texto) {
         const f = historialFacturas.find(fact => fact.id === idFactura);
-        if(f) {
+        if (f) {
             f.observacion = texto;
             localStorage.setItem('st_historial_facturas', JSON.stringify(historialFacturas));
         }
@@ -901,7 +933,7 @@
         let totSheinNaranja = 0;
         let totFletesEst = 0;
 
-        if(historialFacturas.length === 0) {
+        if (historialFacturas.length === 0) {
             tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">Aún no hay registros en la contabilidad.</td></tr>';
             document.getElementById('accVentasTotales').innerText = '$0.00';
             document.getElementById('accCostoShein').innerText = '$0.00';
@@ -916,7 +948,7 @@
             let pNaranja = 0;
             let fleteEst = 0;
 
-            if(f.items && f.items.length > 0) {
+            if (f.items && f.items.length > 0) {
                 pNegro = f.items.reduce((acc, i) => acc + (i.precioNegro * (i.cantidad || 1)), 0);
                 pNaranja = f.items.reduce((acc, i) => acc + (i.precioNaranja * (i.cantidad || 1)), 0);
                 fleteEst = f.items.reduce((acc, i) => acc + ((i.peso || 0.35) * TARIFA_FLETE_LB), 0);
@@ -959,7 +991,7 @@
     }
 
     function reiniciarContabilidad() {
-        if(confirm('¿Estás segura de reiniciar toda la contabilidad e historial? Se borrarán las facturas acumuladas.')) {
+        if (confirm('¿Estás segura de reiniciar toda la contabilidad e historial? Se borrarán las facturas acumuladas.')) {
             historialFacturas = [];
             contadorEstrellasClientes = {};
             localStorage.setItem('st_historial_facturas', JSON.stringify(historialFacturas));
